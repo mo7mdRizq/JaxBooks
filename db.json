@@ -1,0 +1,119 @@
+{
+  "books": [
+    {
+      "title": "My best friends",
+      "authorId": "1",
+      "year": 1925,
+      "tags": [
+        "classic",
+        "novel"
+      ],
+      "coverUrl": "https://i.pinimg.com/1200x/33/f3/90/33f390922eded049d8ef96c156f97d0c.jpg",
+      "description": "",
+      "id": "1"
+    },
+    {
+      "title": "My life on Mars",
+      "authorId": "2",
+      "year": 1960,
+      "tags": [
+        "fiction"
+      ],
+      "coverUrl": "https://i.pinimg.com/736x/33/bb/8d/33bb8d5d1d9b2a34417f1582d9ebf8eb.jpg",
+      "description": "Testing Book",
+      "id": "2"
+    },
+    {
+      "id": "d23d",
+      "title": "العبط و الجنان",
+      "authorId": "2",
+      "year": 2006,
+      "tags": [
+        "fun",
+        "fantasy"
+      ],
+      "coverUrl": "https://www.pinterest.com/pin/12525705208430609/",
+      "description": ""
+    },
+    {
+      "title": "Always Stay on Top",
+      "authorId": "1",
+      "year": 2020,
+      "tags": [
+        "Action",
+        "Drama",
+        "هطل"
+      ],
+      "coverUrl": "https://i.pinimg.com/736x/c5/1a/43/c51a434f5fc9bfe081a2791df0d478f9.jpg",
+      "description": "Greate Book",
+      "id": "fdb9"
+    },
+    {
+      "title": "Welcome to the Future",
+      "authorId": "dadf",
+      "year": 2019,
+      "tags": [
+        "سمك",
+        "لبن"
+      ],
+      "coverUrl": "https://i.pinimg.com/1200x/41/34/ac/4134ac0632526cc337d0e00a69a8db0e.jpg",
+      "description": "Just testing add book feature.",
+      "id": "7d32"
+    },
+    {
+      "title": "We are stardust",
+      "authorId": "dadf",
+      "year": 2019,
+      "tags": [
+        "جنان"
+      ],
+      "coverUrl": "https://i.pinimg.com/1200x/81/c4/9e/81c49e6af9b5ab121a20af4e703c69a7.jpg",
+      "description": "كتاب رائع عن الخيال العلمي",
+      "id": "198f"
+    },
+    {
+      "id": "0e70",
+      "title": "مغامرات محمد",
+      "authorId": "161a",
+      "year": 2020,
+      "tags": [
+        "تشويق",
+        "احزان"
+      ],
+      "coverUrl": "https://i.pinimg.com/736x/78/32/d6/7832d6b7778864d93cbd8a81144df492.jpg",
+      "description": "كتاب عن مغامرات كللت بالعبط"
+    }
+  ],
+  "authors": [
+    {
+      "id": "1",
+      "name": "F. Scott Fitzgerald",
+      "birthYear": 1896,
+      "nationality": "American",
+      "bio": "Author of The Great Gatsby.",
+      "avatarUrl": "https://i.pinimg.com/1200x/a8/42/1a/a8421a584cb6c995255edfb1e8ed0ccd.jpg"
+    },
+    {
+      "id": "2",
+      "name": "Harper Lee",
+      "birthYear": 1926,
+      "nationality": "American",
+      "bio": "Author of To Kill a Mockingbird",
+      "avatarUrl": "https://i.pinimg.com/736x/7f/23/de/7f23de588d051d2ca9d16e08bd79d167.jpg"
+    },
+    {
+      "id": "161a",
+      "name": "Mohamed Ibrahim",
+      "birthYear": 1896,
+      "bio": "Mohamed Is the greatest author in the world",
+      "avatarUrl": "https://i.pinimg.com/736x/41/8a/58/418a58e80158ad2e561a84744fcf4973.jpg"
+    },
+    {
+      "id": "dadf",
+      "name": "Hani",
+      "birthYear": 1896,
+      "bio": "Good",
+      "avatarUrl": "https://i.pinimg.com/736x/d8/78/2f/d8782f552847efd62e23ea573e37471f.jpg"
+    }
+  ]
+}

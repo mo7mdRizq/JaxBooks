@@ -32,15 +32,7 @@
         </div>
       </div>
 
-      <!-- Example Placeholder for Expansion -->
-      <div class="col-md-6 col-lg-4">
-        <div class="card shadow-sm border-0">
-          <div class="card-body text-center">
-            <h5 class="card-title text-muted">Next Feature</h5>
-            <p class="text-secondary mb-0">Charts or Stats coming soon!</p>
-          </div>
-        </div>
-      </div>
+
     </div>
   </div>
 </template>

@@ -63,7 +63,7 @@
             />
             <h5 class="fw-bold text-white mb-1">{{ book.title }}</h5>
             <p class="small text-light-50 mb-2">{{ getAuthorName(book.authorId) }}</p>
-            <p class="text-muted small">{{ book.year }}</p>
+            <p class="text-light-50 small">{{ book.year }}</p>
             <router-link
               class="btn btn-outline-light btn-sm mt-auto rounded-pill"
               :to="`/books/${book.id}`"

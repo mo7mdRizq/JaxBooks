@@ -1,112 +1,194 @@
 <template>
-  <!-- Loading -->
-  <div v-if="authorsStore.loading" class="text-center py-5">
-    <div class="spinner-border text-primary" role="status"></div>
-  </div>
+  <div class="author-details-page py-5 text-center fade-in">
+    <div class="container">
+      <!-- Header -->
+      <h1 class="display-5 fw-bold mb-3 text-gradient animate-fade-up">
+        👤 Author Profile
+      </h1>
+      <p class="lead text-light-50 mb-5 animate-fade-up">
+        Learn more about this author and their literary journey.
+      </p>
 
-  <!-- Error -->
-  <div v-else-if="authorsStore.error" class="alert alert-danger text-center my-5">
-    ❌ Failed to load author details.
-  </div>
-
-  <!-- Not Found -->
-  <div v-else-if="!author" class="alert alert-warning text-center my-5">
-    ⚠️ Author not found.
-  </div>
-
-  <!-- Author Details -->
-  <div v-else class="container py-5">
-    <div class="row g-4 align-items-center">
-      <!-- Avatar -->
-      <div class="col-md-4 text-center">
-        <img
-          :src="author.avatarUrl"
-          :alt="author.name"
-          class="rounded-circle shadow-sm"
-          style="width: 200px; height: 200px; object-fit: cover;"
-        />
+      <!-- Loading -->
+      <div v-if="authorsStore.loading || booksStore.loading" class="text-center py-5">
+        <div class="spinner-border text-light" role="status"></div>
       </div>
 
-      <!-- Info -->
-      <div class="col-md-8">
-        <h1 class="mb-3">{{ author.name }}</h1>
-        <p class="lead">{{ author.bio }}</p>
-
-        <router-link to="/authors" class="btn btn-outline-secondary mt-3">
-          ← Back to Authors
-        </router-link>
+      <!-- Error -->
+      <div v-else-if="authorsStore.error" class="alert alert-danger glass-card">
+        ❌ Failed to load author details. Please try again.
       </div>
-    </div>
 
-    <!-- Books by Author -->
-    <hr class="my-5" />
-    <h3 class="mb-4 text-center">📚 Books by {{ author.name }}</h3>
-
-    <div v-if="authorBooks.length === 0" class="alert alert-warning text-center">
-      No books found for this author.
-    </div>
-
-    <div v-else class="row g-4">
+      <!-- Author Card -->
       <div
-        v-for="book in authorBooks"
-        :key="book.id"
-        class="col-sm-6 col-md-4 col-lg-3"
+        v-else-if="author"
+        class="author-card glass-card p-5 mx-auto animate-fade-up"
       >
-        <div class="card h-100 shadow-sm">
+        <div class="d-flex flex-column align-items-center">
           <img
-            :src="book.coverUrl"
-            :alt="book.title"
-            class="card-img-top"
-            style="height: 200px; object-fit: cover;"
+            :src="author.avatarUrl || defaultAvatar"
+            alt="Author Avatar"
+            class="author-avatar rounded-circle shadow mb-3 border border-3 border-light"
           />
-          <div class="card-body d-flex flex-column">
-            <h5 class="card-title">{{ book.title }}</h5>
-            <p class="text-muted small mb-3">{{ book.year }}</p>
+          <h2 class="fw-bold text-white mb-2">{{ author.name }}</h2>
+          <p class="text-light-50 mb-4 px-md-5">{{ author.bio }}</p>
 
-            <router-link
-              :to="`/books/${book.id}`"
-              class="btn btn-outline-primary mt-auto"
+          <router-link
+            to="/authors"
+            class="btn btn-outline-light rounded-pill px-4"
+          >
+            ← Back to Authors
+          </router-link>
+        </div>
+
+        <!-- Books by the Author -->
+        <div
+          v-if="author.books && author.books.length"
+          class="mt-5 animate-fade-up"
+        >
+          <h4 class="text-gradient mb-4">📚 Books by {{ author.name }}</h4>
+          <div class="row justify-content-center g-4">
+            <div
+              v-for="book in author.books"
+              :key="book.id"
+              class="col-sm-6 col-md-4 col-lg-3"
             >
-              View Details
-            </router-link>
+              <div class="glass-card p-3 h-100 d-flex flex-column align-items-center">
+                <img
+                  :src="book.coverUrl"
+                  :alt="book.title"
+                  class="book-cover rounded-4 mb-3"
+                />
+                <h6 class="fw-bold text-white mb-1">{{ book.title }}</h6>
+                <p class="text-light-50 small mb-2">{{ book.genre }}</p>
+                <router-link
+                  :to="{ name: 'BookDetails', params: { id: book.id } }"
+                  class="btn btn-outline-light btn-sm rounded-pill mt-auto"
+                >
+                  View Book →
+                </router-link>
+              </div>
+            </div>
           </div>
         </div>
+
+        <!-- No Books -->
+        <div
+          v-else
+          class="alert alert-info glass-card mt-4 text-center"
+        >
+          ℹ️ No books found for this author.
+        </div>
+      </div>
+
+      <!-- Not Found -->
+      <div v-else class="alert alert-warning glass-card">
+        ⚠️ Author not found.
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { computed, onMounted } from 'vue';
-import { useRoute } from 'vue-router';
-import { useAuthorsStore } from '../../stores/authors';
-import { useBooksStore } from '../../stores/books';
+import { onMounted, computed } from "vue";
+import { useRoute } from "vue-router";
+import { useAuthorsStore } from "../../stores/authors";
+import { useBooksStore } from "../../stores/books";
 
 const route = useRoute();
 const authorsStore = useAuthorsStore();
 const booksStore = useBooksStore();
-
-// 👇 لا تحوّلها لـ Number
 const authorId = route.params.id;
-const author = computed(() => authorsStore.currentAuthor);
+const defaultAvatar = "/assets/images/default-avatar.png";
 
 onMounted(async () => {
-  authorsStore.loading = true;
-  try {
-    await authorsStore.fetchById(authorId);
-    if (booksStore.list.length === 0) await booksStore.fetchList();
-  } catch (err) {
-    console.error("❌ Failed to fetch author:", err);
-    authorsStore.error = err;
-  } finally {
-    authorsStore.loading = false;
-  }
+  // تحميل البيانات عند الدخول للصفحة
+  if (booksStore.list.length === 0) await booksStore.fetchList();
+  await authorsStore.fetchById(authorId);
 });
 
-// ✅ الكتب الخاصة بالمؤلف
-const authorBooks = computed(() => {
-  return booksStore.list.filter(
-    book => String(book.authorId) === String(authorId)
+// نكوّن بيانات المؤلف + كتبه
+const author = computed(() => {
+  if (!authorsStore.currentAuthor) return null;
+  const authorData = { ...authorsStore.currentAuthor };
+  authorData.books = booksStore.list.filter(
+    (b) => String(b.authorId) === String(authorId)
   );
+  return authorData;
 });
 </script>
+
+<style scoped>
+.author-details-page {
+  background: linear-gradient(135deg, #0a0a0f, #1a1a2e);
+  min-height: 100vh;
+  color: white;
+}
+
+/* Gradient title */
+.text-gradient {
+  background: linear-gradient(90deg, #00b4db, #0083b0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtext */
+.text-light-50 {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Glass card effect */
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(14px);
+  transition: all 0.3s ease;
+}
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
+}
+
+/* Avatar */
+.author-avatar {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Book Cards */
+.book-cover {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+/* Animations */
+.animate-fade-up {
+  animation: fadeUp 0.8s ease both;
+}
+.fade-in {
+  animation: fadeIn 1.3s ease forwards;
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+</style>
